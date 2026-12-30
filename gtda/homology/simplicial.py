@@ -251,8 +251,12 @@ class VietorisRipsPersistence(BaseEstimator, TransformerMixin, PlotterMixin):
         are equal ("diagonal elements") may be artificially introduced during
         the computation for padding purposes, since the number of non-trivial
         persistent topological features is typically not constant across
-        samples. They carry no information and hence should be effectively
-        ignored by any further computation.
+        samples. For each dimension q, the diagrams are padded to the largest
+        number of non-trivial features in that dimension across the samples
+        passed to this call. Each padding triple is [b, b, q], where b is
+        the smallest birth value among those features across all samples.
+        If no sample has a feature in dimension q, each diagram receives
+        one [0, 0, q] triple. Ignore diagonal triples in further computations.
 
         Parameters
         ----------
